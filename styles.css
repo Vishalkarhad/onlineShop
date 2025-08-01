@@ -1,0 +1,241 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+nav{
+    width: 100%;
+    height: 80px;
+    background-color:#b74a32;
+    
+}
+nav h1{
+    display: inline-block;
+    margin-left: 10px;
+    color: #fff;
+    text-align:justify;
+    line-height: 80px;
+    font-family: Arial, sans-serif;
+}
+nav ul{
+    display: inline-block;
+    text-decoration: none;
+    list-style: none;
+    float: right;
+    margin-top: 20px;
+    margin-left: 20px;
+}
+nav ul li{
+    display: inline-block;
+    margin-left: 20px;
+    font-size: 20px;
+    
+    
+}
+nav ul li a{
+    color: #fff;
+    text-decoration: none;
+    
+}
+nav ul li a:hover{
+    color: #0f0e0e;
+    text-decoration: underline;
+}
+#cart-icon{
+    background-color: #e0ba0f;
+    color: #030101;
+    text-align: center;
+    margin-left: 30px;
+    margin-top:-35px;
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #e0ba0f;
+}
+.img{
+    
+    width: 100%;
+    height: 290px;
+    background-image: url('Splitkart.shop.png');
+    background-size: cover;
+    background-position: center;
+}
+#main{
+    width: 100%;
+    /* height: 500px; */
+    /* border: 2px solid #d65252; */
+    background-color: #e3d2d2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+.card{
+    
+    display: inline-block;
+    width: 320px;
+    height: 400px;
+    background-color: #f4ecec;
+    border-radius: 10px;
+    box-shadow: 1px 4px 8px rgba(76, 20, 20, 0.1);
+    margin: 15px;
+    position: relative;
+    
+   
+}
+#card-img{
+    /* border: 2px solid #d65252; */
+    margin-left: 20px;
+    width: 280px;
+    height: 210px;
+    /* align-items: center; */
+    background-size: cover;
+    background-position: center;
+}
+/* Title and Product Info */
+h3 {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #666;
+    font-size: 14px;
+    margin: 8px 0px 4px 15px;
+}
+
+h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    color: #222;
+    margin: 6px 0 0 15px;
+}
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: #555;
+    margin: 10px 0 0 15px;
+}
+
+/* Buttons */
+button {
+    padding: 10px 18px;
+    margin: 8px 16px 40px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+button:first-of-type {
+    background-color: #008CBA;
+    color: #fff;
+}
+
+button:first-of-type:hover {
+    background-color:#005f73 ;
+}
+
+button:last-of-type {
+    background-color: #ff4d4f;
+    color: white;
+}
+
+button:last-of-type:hover {
+    background-color: #e60000;
+}
+/* view for mobile */
+@media (max-width: 600px) {
+    
+    nav {
+        height: 60px;
+        /* text-align: justify; */
+    }
+    nav h1 {
+        font-size: 20px;
+        text-align: center;
+    }
+    nav ul{
+    display: inline-block;
+    text-decoration: none;
+    list-style: none;
+    float: right;
+    margin-top: 30px;
+    margin-left: 10px;
+}
+    nav ul li{
+    display: inline-block;
+    margin-left: 20px;
+    font-size: 10px;
+    
+    
+}
+nav ul li a:hover{
+    color: #b71515;
+    text-decoration: underline;
+}
+#cart-icon{
+    background-color: #e0ba0f;
+    color: #030101;
+    text-align: center;
+    margin-left: 10px;
+    margin-top:-25px;
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid #e0ba0f;
+}
+
+.img{
+    
+    width: 100%;
+    height: 70px;
+    background-image: url('Splitkart.shop.png');
+    background-size: cover;
+    background-position: center;
+}
+.card{
+    
+    display: inline-block;
+    width: 160px;
+    height: 250px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    margin: 10px;
+    position: relative;
+   
+}
+#card-img{
+    /* border: 2px solid #d65252; */
+    margin-left: 1px;
+    width: 150px;
+    height: 150px;
+    /* align-items: center; */
+    background-size: cover;
+    background-position: center;
+}
+h3{
+    font-size: 8px;
+    margin-top: 5px;
+    margin-left: 5px;
+
+}
+h2{
+    font-size: 12px;
+    margin-top: 3px;
+    margin-left: 5px;
+}
+p{
+    font-size: 7px;
+    margin-top: 2px;
+    margin-left: 5px;
+}
+button {
+    display: inline-block;
+    padding: 5px 10px;
+    margin: 5px 0 20px 5px;
+    font-size: 10px;
+
+}
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login & Signup</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+     .bodyclass {
+      font-family: Arial, sans-serif;
+      background: #f1f1f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0 ;
+    } 
+    .container {
+        margin-top: -300px;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 400px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: orange;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: darkorange;
+    }
+    .toggle {
+      text-align: center;
+      margin-top: 15px;
+    }
+    .toggle a {
+      color: blue;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+    <nav>
+        <div>
+            <!-- name of website here -->
+             <h1>Splitkart.shop</h1>
+             <!-- link for Home login signup -->
+             
+                <ul>
+                 
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="order.html">Order</a></li>
+                    <li><a href="cart.html">Cart <p id="cart-icon">9</p></a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <!-- <li><a href="about.html">Signup</a></li> -->
+                    <li></li>
+                </ul>  
+                
+        </div>
+
+    </nav>
+  <div class="bodyclass">
+    <div class="container">
+    <!-- Login Form -->
+    <div id="login-form">
+      <h2>Login</h2>
+      <input type="email" id="login-email" placeholder="Email" required>
+      <input type="password" id="login-password" placeholder="Password" required>
+      <button onclick="login()">Login</button>
+      <div class="toggle">
+        Don't have an account? <a href="#" onclick="showSignup()">Sign Up</a>
+      </div>
+    </div>
+
+    <!-- Signup Form -->
+    <div id="signup-form" class="hidden">
+      <h2>Sign Up</h2>
+      <input type="text" id="signup-name" placeholder="Full Name" required>
+      <input type="email" id="signup-email" placeholder="Email" required>
+      <input type="password" id="signup-password" placeholder="Password" required>
+      <button onclick="signup()">Sign Up</button>
+      <div class="toggle">
+        Already have an account? <a href="#" onclick="showLogin()">Login</a>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script>
+    function showSignup() {
+      document.getElementById("login-form").classList.add("hidden");
+      document.getElementById("signup-form").classList.remove("hidden");
+    }
+
+    function showLogin() {
+      document.getElementById("signup-form").classList.add("hidden");
+      document.getElementById("login-form").classList.remove("hidden");
+    }
+
+    function login() {
+      let email = document.getElementById("login-email").value;
+      let pass = document.getElementById("login-password").value;
+      let stored = JSON.parse(localStorage.getItem("user"));
+
+      if (stored && stored.email === email && stored.password === pass) {
+        alert("Login successful!");
+        window.location.href = "home.html"; // redirect to home page
+      } else {
+        alert("Invalid email or password");
+      }
+    }
+
+    function signup() {
+      let name = document.getElementById("signup-name").value;
+      let email = document.getElementById("signup-email").value;
+      let pass = document.getElementById("signup-password").value;
+
+      let user = {
+        name: name,
+        email: email,
+        password: pass
+      };
+
+      localStorage.setItem("user", JSON.stringify(user));
+      alert("Signup successful! Please login.");
+      showLogin();
+    }
+  </script>
+</body>
+</html>

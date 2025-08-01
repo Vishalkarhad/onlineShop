@@ -1,0 +1,77 @@
+<!-- address.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery Address</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    
+    h1 {
+      color: #333;
+    }
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, textarea, button {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: orange;
+      color: white;
+      border: none;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+    <nav>
+        <div>
+            <!-- name of website here -->
+             <h1>Splitkart.shop</h1>
+             <!-- link for Home login signup -->
+             
+                <ul>
+                 
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="order.html">Order</a></li>
+                    <li><a href="cart.html">Cart <p id="cart-icon">9</p></a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <!-- <li><a href="about.html">Signup</a></li> -->
+                    <li></li>
+                </ul>  
+                
+        </div>
+
+    </nav>
+  <h1>Enter Delivery Address</h1>
+  <form onsubmit="submitAddress(event)">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="text" id="phone" placeholder="Phone Number" required>
+    <textarea id="address" rows="4" placeholder="Full Address" required></textarea>
+    <input type="text" id="pincode" placeholder="PIN Code" required>
+    <button type="submit">PAY</button>
+  </form>
+
+  <script>
+    function submitAddress(event) {
+      event.preventDefault();
+      alert("Address submitted successfully! Order is on the way 🚚");
+      // You can redirect or store this info as needed
+      localStorage.removeItem("cart");
+      localStorage.removeItem("quantities");
+      window.location.href = "home.html";
+    }
+  </script>
+</body>
+</html>

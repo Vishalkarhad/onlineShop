@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <div>
+            <!-- name of website here -->
+             <h1>Splitkart.shop</h1>
+             <!-- link for Home login signup -->
+             
+                <ul>
+                 
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="order.html">Order</a></li>
+                    <li><a href="cart.html">Cart <p id="cart-icon">9</p></a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <!-- <li><a href="about.html">Signup</a></li> -->
+                    <li></li>
+                </ul>  
+                
+        </div>
+
+    </nav>
+    <div class="img"></div>
+    <main id="main">
+        <div class="card">
+            <div>
+                <img id="card-img" src="https://images.meesho.com/images/products/439970524/dm4on_512.jpg?width=512" alt="" >
+                <h3>product id #1</h3>
+                <h2>Soldering Iron Kit Pack-11</h2>
+                <p>this is description of product</p>
+                <h2 style="color: green;">price ₹ 500 /-</h2>
+                <button onclick="addToCart(this)">Add to Cart</button>
+                <button onclick="buyNow()">Buy Now</button>
+                
+            </div>
+        </div>
+        <div class="card">
+            <div>
+                <img id="card-img" src="https://images.meesho.com/images/products/439731177/g1szc_512.jpg?width=512" alt="" >
+                <h3>product id #2</h3>
+                <h2>Soldering Iron Kit Pack-11</h2>
+                <p>this is description of product</p>
+                <h2 style="color: green;">price ₹ 500 /-</h2>
+                <button onclick="addToCart(this)">Add to Cart</button>
+                <button onclick="buyNow()">Buy Now</button>
+                
+            </div>
+        </div>
+        <div class="card"></div>
+        <div class="card"></div>
+        <div class="card"></div>
+        <div class="card"></div>
+    </main>
+    <script>
+  let cart = [];
+
+  // Load cart from localStorage on page load
+  window.onload = function () {
+    const storedCart = localStorage.getItem("cart");
+    if (storedCart) {
+      cart = JSON.parse(storedCart);
+      document.getElementById("cart-icon").innerText = cart.length;
+    }
+  };
+
+  function addToCart(button) {
+    const card = button.closest('.card');
+    const product = {
+      id: card.querySelector('h3').innerText,
+      name: card.querySelector('h2').innerText,
+      price: card.querySelector('h2[style]').innerText,
+      img: card.querySelector('img').src,
+      description: card.querySelector('p').innerText
+    };
+
+    cart.push(product);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    document.getElementById("cart-icon").innerText = cart.length;
+    console.log("Added to cart:", product);
+  }
+
+  function buyNow() {
+    window.location.href = "buy.html"; // Replace with your actual buy page
+  }
+</script>
+
+</body>
+</html>
